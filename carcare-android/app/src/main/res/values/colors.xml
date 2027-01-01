@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1E6BFF</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#DCE9FF</color>
+    <color name="on_primary_container">#0B2A5B</color>
+    <color name="secondary">#0F9D76</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#D4F5EA</color>
+    <color name="on_secondary_container">#053B2C</color>
+    <color name="bg">#F4F7FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="card">#FFFFFF</color>
+    <color name="card_alt">#EAF1FB</color>
+    <color name="surface_variant">#EAF1FB</color>
+    <color name="text_primary">#10233F</color>
+    <color name="text_secondary">#5A6B84</color>
+    <color name="hint">#8A98AE</color>
+    <color name="outline">#C9D5E6</color>
+    <color name="stroke">#E1E9F4</color>
+    <color name="navy">#0B1F3A</color>
+    <color name="navy_light">#163C6B</color>
+    <color name="danger">#D92D20</color>
+    <color name="danger_bg">#FDE8E7</color>
+    <color name="warning">#B54708</color>
+    <color name="warning_bg">#FEF0C7</color>
+    <color name="success">#067647</color>
+    <color name="success_bg">#DCFAE6</color>
+    <color name="info">#175CD3</color>
+    <color name="info_bg">#D1E9FF</color>
+    <color name="neutral_bg">#EEF2F7</color>
+    <color name="white">#FFFFFF</color>
+    <color name="chart">#1E6BFF</color>
+    <color name="divider">#E8EEF7</color>
+    <color name="hero_text_secondary">#C9DBF5</color>
+    <color name="hero_button_bg">#26FFFFFF</color>
+</resources>

@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="28dp"
+    android:scrollbars="none"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:lineSpacingExtra="3dp"
+            android:text="فاصله‌های سرویس در این فرم فقط «پیشنهاد قابل ویرایش» هستند. مقدار درست را از دفترچه راهنمای خودروی خود بردارید."
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.CarCare.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="اطلاعات تعویض روغن"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:fontFamily="@font/vazirmatn_bold" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOilCar"
+                    style="@style/Widget.CarCare.Input.Dropdown"
+                    android:hint="انتخاب خودرو *">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/actOilCar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:fontFamily="@font/vazirmatn_regular"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOilDate"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="تاریخ تعویض روغن *"
+                    app:endIconDrawable="@drawable/ic_calendar"
+                    app:endIconMode="custom"
+                    app:endIconTint="@color/text_secondary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/vazirmatn_medium"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOilOdometer"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="کیلومتر خودرو هنگام تعویض *">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilOdometer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:maxLength="9"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOilBrand"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="برند روغن *">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilBrand"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="50"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOilName"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="مدل و نام روغن *">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="60"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilOilViscosity"
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="گرانروی (مثلاً 5W-30) *">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOilViscosity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:maxLength="16"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <Space
+                        android:layout_width="10dp"
+                        android:layout_height="1dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="استاندارد (اختیاری)">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOilStandard"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:maxLength="30"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOilLiters"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="مقدار روغن مصرف‌شده *"
+                    app:suffixText="لیتر">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilLiters"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:maxLength="6"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swOilFilter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:checked="true"
+                    android:text="فیلتر روغن تعویض شد"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOilFilterBrand"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="8dp"
+                    android:hint="برند فیلتر *">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilFilterBrand"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="50"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilOilFilterCost"
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="هزینه فیلتر">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOilFilterCost"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal"
+                            android:maxLength="12"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <Space
+                        android:layout_width="10dp"
+                        android:layout_height="1dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilOilCost"
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="هزینه روغن">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOilCost"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal"
+                            android:maxLength="12"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOilLabor"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="اجرت تعویض">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilLabor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:maxLength="12"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="نام تعمیرگاه (اختیاری)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilWorkshop"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="60"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="توضیحات (اختیاری)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOilNotes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top|start"
+                        android:inputType="textMultiLine"
+                        android:minLines="2"
+                        android:maxLength="500"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="تصویر فاکتور (اختیاری)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/vazirmatn_medium" />
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/ivInvoiceImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="140dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_avatar"
+                    android:contentDescription="پیش‌نمایش تصویر فاکتور"
+                    android:padding="44dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_image"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.CarCare.Rounded16"
+                    app:tint="@color/primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPickInvoice"
+                        style="@style/Widget.CarCare.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="انتخاب تصویر فاکتور"
+                        app:icon="@drawable/ic_image" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRemoveInvoice"
+                        style="@style/Widget.CarCare.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="حذف تصویر"
+                        android:textColor="@color/danger"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_close"
+                        app:iconTint="@color/danger" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.CarCare.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="سرویس بعدی و یادآوری"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:fontFamily="@font/vazirmatn_bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="فاصله کیلومتری و زمانی را خودتان تعیین کنید. مقادیر پیش‌فرض (۵٬۰۰۰ کیلومتر و ۶ ماه) فقط پیشنهاد قابل ویرایش‌اند."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilOilIntervalKm"
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="فاصله سرویس کیلومتری">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOilIntervalKm"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal"
+                            android:maxLength="8"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <Space
+                        android:layout_width="10dp"
+                        android:layout_height="1dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilOilIntervalMonths"
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="فاصله زمانی"
+                        app:suffixText="ماه">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOilIntervalMonths"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:maxLength="3"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvOilNextPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_legal"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="12dp"
+                    android:textColor="@color/info"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swOilRemind"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:checked="true"
+                    android:text="فعال بودن یادآوری این سرویس"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilOilBeforeKm"
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="یادآوری قبل از (کیلومتر)">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOilBeforeKm"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal"
+                            android:maxLength="8"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <Space
+                        android:layout_width="10dp"
+                        android:layout_height="1dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilOilBeforeDays"
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="یادآوری قبل از (روز)">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etOilBeforeDays"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="اعلان هنگام نزدیک شدن به موعد، رسیدن به موعد و عبور از موعد ارسال می‌شود. اگر فاصله‌ای را صفر بگذارید، آن معیار در یادآوری و موعد بعدی لحاظ نمی‌شود."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveOil"
+            style="@style/Widget.CarCare.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:text="ذخیره تعویض روغن"
+            app:icon="@drawable/ic_oil"
+            app:iconGravity="textStart" />
+    </LinearLayout>
+</ScrollView>

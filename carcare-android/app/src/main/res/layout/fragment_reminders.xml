@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="28dp"
+    android:scrollbars="none"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:lineSpacingExtra="3dp"
+            android:text="یادآورهای خودکار از آخرین تعویض روغن و سرویس‌های دارای موعد ساخته می‌شوند. برای تغییر موعد یا فاصله، همان سرویس را ویرایش کنید."
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.CarCare.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="یادآورهای خودکار سرویس‌ها"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/vazirmatn_bold" />
+
+                <LinearLayout
+                    android:id="@+id/autoRemindersContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/tvAutoEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="3dp"
+                    android:text="هنوز سرویسی با موعد بعدی و یادآوری فعال ثبت نشده است."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="یادآورهای شخصی"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
+                android:fontFamily="@font/vazirmatn_bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddReminder"
+                style="@style/Widget.CarCare.Button.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="افزودن یادآور"
+                android:textSize="13sp"
+                app:icon="@drawable/ic_add"
+                app:iconGravity="textStart" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/manualContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/tvManualEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_legal"
+            android:lineSpacingExtra="3dp"
+            android:padding="12dp"
+            android:text="یادآور شخصی ندارید. می‌توانید برای بیمه، معاینه فنی، تعویض قطعات یا هر مورد دلخواه، یادآور تاریخ‌دار و کیلومتری بسازید."
+            android:textColor="@color/info"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:lineSpacingExtra="3dp"
+            android:text="اعلان‌ها به‌صورت روزانه (حدود ساعت ۹ صبح) بررسی می‌شوند. اندروید ممکن است زمان بررسی را برای صرفه‌جویی در باتری کمی جابه‌جا کند. برای دریافت اعلان، اجازه اعلان باید فعال باشد."
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReminderSettings"
+            style="@style/Widget.CarCare.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:text="تنظیمات اعلان‌ها و پشتیبان‌گیری"
+            app:icon="@drawable/ic_settings"
+            app:iconGravity="textStart" />
+    </LinearLayout>
+</ScrollView>

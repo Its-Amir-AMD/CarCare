@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="28dp"
+    android:scrollbars="none"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:lineSpacingExtra="3dp"
+            android:text="مشخصات خودرو را کامل وارد کنید. فیلدهای ستاره‌دار الزامی هستند."
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.CarCare.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCarName"
+                    style="@style/Widget.CarCare.Input"
+                    android:hint="نام خودرو *">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCarName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="60"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCarBrand"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="برند * (مثلاً ایران‌خودرو)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCarBrand"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="40"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCarModel"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="مدل * (مثلاً تارا)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCarModel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="40"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="تیپ خودرو (اختیاری)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCarTrim"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="40"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilCarYear"
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="سال ساخت (میلادی) *">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etCarYear"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <Space
+                        android:layout_width="10dp"
+                        android:layout_height="1dp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.CarCare.Input"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="شماره پلاک (اختیاری)">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etCarPlate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:maxLength="20"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCarOdometer"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="کیلومتر فعلی *">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCarOdometer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:maxLength="9"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCarEngine"
+                    style="@style/Widget.CarCare.Input"
+                    android:layout_marginTop="12dp"
+                    android:hint="حجم موتور (سی‌سی، اختیاری)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCarEngine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLength="5"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCarFuel"
+                    style="@style/Widget.CarCare.Input.Dropdown"
+                    android:layout_marginTop="12dp"
+                    android:hint="نوع سوخت *">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/actCarFuel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:fontFamily="@font/vazirmatn_regular"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="تصویر خودرو (اختیاری)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/vazirmatn_medium" />
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/ivCarFormImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_avatar"
+                    android:contentDescription="پیش‌نمایش تصویر خودرو"
+                    android:padding="44dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_image"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.CarCare.Rounded16"
+                    app:tint="@color/primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPickCarImage"
+                        style="@style/Widget.CarCare.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="انتخاب تصویر"
+                        app:icon="@drawable/ic_image" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRemoveCarImage"
+                        style="@style/Widget.CarCare.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="حذف تصویر"
+                        android:textColor="@color/danger"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_close"
+                        app:iconTint="@color/danger" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveCar"
+            style="@style/Widget.CarCare.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:text="ذخیره خودرو"
+            app:icon="@drawable/ic_add"
+            app:iconGravity="textStart" />
+    </LinearLayout>
+</ScrollView>
