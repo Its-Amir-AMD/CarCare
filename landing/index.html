@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarCare | مراقب ماشین — دستیار هوشمند سرویس خودرو</title>
+  <meta name="description" content="CarCare (مراقب ماشین) اپلیکیشن اندروید مدیریت سرویس خودرو، ثبت تعویض روغن، یادآور کیلومتری و تاریخی، مدیریت هزینه‌ها و پشتیبان‌گیری آفلاین با تقویم شمسی است. دانلود مستقیم APK و سورس کامل.">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16v-4.2L7.1 6.8A1.4 1.4 0 0 1 8.4 6h7.2a1.4 1.4 0 0 1 1.3.8L19 11.8V16"/><path d="M3 16h18v3.2h-2.6V18H5.6v1.2H3z"/><circle cx="7.2" cy="13.8" r="1.1"/><circle cx="16.8" cy="13.8" r="1.1"/><path d="M6 11.8h12"/></symbol>
+  <symbol id="i-oil" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.5 5.7 6.4 5.7 10.1a5.7 5.7 0 0 1-11.4 0c0-3.7 2.5-6.6 5.7-10.1z"/><path d="M9.2 14.6a2.8 2.8 0 0 0 2.8 2.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-1.8 2h15.6z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 9.5h18"/><circle cx="16.5" cy="14" r="1"/><path d="M6.5 6V4.8h9"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5L4 9"/><path d="M4 4v5h5"/><path d="M12 8v4.4l3 1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.2c0 4.5 2.9 8.1 7 9.8 4.1-1.7 7-5.3 7-9.8V6z"/><path d="m9 12 2.1 2.1L15.2 10"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 17v-5"/><path d="M12.5 17V8"/><path d="M17 17v-8.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.5a4.4 4.4 0 0 1-.5-8.8A6 6 0 0 1 18 11.3a3.7 3.7 0 0 1 .2 7.2z"/><path d="M12 15.8V9.4"/><path d="m9.4 11.9 2.6-2.6 2.6 2.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.3 4.3L19 7.2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19.5h14"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7.5-5 4.5 5 4.5"/><path d="m15.5 7.5 5 4.5-5 4.5"/><path d="m13.5 4.8-3 14.4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M3.5 10h17"/><path d="M8 3.5v4"/><path d="M16 3.5v4"/><path d="M8 14h2.2M13.8 14H16M8 17.2h2.2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 17a8.8 8.8 0 1 1 15.6 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1.4"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M20 6.8a5 5 0 0 1-6.5 5L7 18.3a2 2 0 0 1-2.8-2.8l6.5-6.5A5 5 0 0 1 16.2 4l-3 3 1.8 1.8 3-3c.7.3 1.3.6 2 1z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="m18.5 15 .7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M10.5 5.3h3"/><path d="M11 18.2h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M5.5 10.2A12 12 0 0 1 10 8.1"/><path d="M2.8 6.3A16 16 0 0 1 6 4.6"/><path d="M9 13.2a6 6 0 0 1 6 0"/><path d="M18.5 10.2a12 12 0 0 0-4-2"/><path d="M21.2 6.3a16 16 0 0 0-4-2.2"/><circle cx="12" cy="18.2" r="1.2"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="container nav-wrap">
+    <a class="brand" href="#top" aria-label="CarCare — مراقب ماشین">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 108 108"><use href="#i-car"/></svg></span>
+      <span class="brand-text"><strong>CarCare</strong><small>مراقب ماشین</small></span>
+    </a>
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <a href="#features">امکانات</a>
+      <a href="#preview">محیط برنامه</a>
+      <a href="#oil">تعویض روغن</a>
+      <a href="#reminders">یادآوری</a>
+      <a href="#install">راهنمای نصب</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="downloads/CarCare-v1.0.0.apk" download>دانلود APK</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="icon icon-open"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#features">امکانات</a>
+    <a href="#preview">محیط برنامه</a>
+    <a href="#oil">تعویض روغن</a>
+    <a href="#reminders">یادآوری</a>
+    <a href="#download">دانلودها</a>
+    <a href="#install">راهنمای نصب</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="grid-lines"></span></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> نسخه ۱٫۰٫۰ • اندروید ۸ به بالا • کاملاً آفلاین</span>
+        <h1>سرویس خودروی خود را <span class="grad">دیگر فراموش نکنید.</span></h1>
+        <p class="lead">CarCare (مراقب ماشین) دستیار آفلاین شما برای ثبت تعویض روغن، مدیریت سرویس‌ها، کنترل هزینه‌ها و یادآوری هوشمند موعد سرویس است؛ با رابط فارسی، کاملاً راست‌چین و تقویم شمسی.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="downloads/CarCare-v1.0.0.apk" download>
+            <svg class="icon"><use href="#i-download"/></svg>
+            دانلود مستقیم APK
+          </a>
+          <a class="btn btn-ghost btn-lg" href="downloads/CarCare-v1.0.0-source.zip" download>
+            <svg class="icon"><use href="#i-code"/></svg>
+            دانلود سورس کامل
+          </a>
+          <a class="text-link" href="#install">راهنمای نصب APK <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="hero-points">
+          <li><svg class="icon"><use href="#i-check"/></svg> بدون نیاز به اینترنت</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> محاسبه خودکار سرویس بعدی</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> اعلان واقعی اندروید</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> پشتیبان‌گیری کامل</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <span class="glow g1" aria-hidden="true"></span>
+        <span class="glow g2" aria-hidden="true"></span>
+        <figure class="phone phone-hero">
+          <span class="phone-notch" aria-hidden="true"></span>
+          <img src="assets/previews/preview-dashboard.png" width="780" height="1688" alt="پیش‌نمایش داشبورد CarCare: خودروی فعال، کیلومتر فعلی، وضعیت روغن موتور، هشدارها و هزینه‌های ماهانه" fetchpriority="high">
+        </figure>
+        <div class="float-card float-a" aria-hidden="true">
+          <span class="fc-ico amber"><svg class="icon"><use href="#i-oil"/></svg></span>
+          <span><small>تعویض روغن بعدی</small><strong>۸۵٬۰۰۰ کیلومتر</strong></span>
+        </div>
+        <div class="float-card float-b" aria-hidden="true">
+          <span class="fc-ico green"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <span><small>محاسبه خودکار موعد</small><strong>۱۰ تیر ۱۴۰۶</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="stat-strip">
+        <div class="stat"><strong>۱۵+</strong><span>نوع سرویس خودرو + سرویس دلخواه</span></div>
+        <div class="stat"><strong>۱۰۰٪</strong><span>ذخیره محلی و آفلاین</span></div>
+        <div class="stat"><strong>۲</strong><span>معیار یادآوری: کیلومتر و تاریخ</span></div>
+        <div class="stat"><strong>شمسی</strong><span>تقویم و رابط کاملاً فارسی</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">امکانات CarCare</span>
+        <h2>همه‌چیز برای نگهداری دقیق خودرو، در یک اپلیکیشن</h2>
+        <p>از اولین تعویض روغن تا گزارش سالانه هزینه‌ها؛ CarCare اطلاعات را روی گوشی شما نگه می‌دارد و موعد سرویس‌ها را به شما یادآوری می‌کند.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <span class="f-icon blue"><svg class="icon"><use href="#i-gauge"/></svg></span>
+          <h3>داشبورد هوشمند</h3>
+          <p>خودروی فعال، کیلومتر فعلی، آخرین سرویس، وضعیت روغن موتور، هشدارهای نزدیک و هزینه ماهانه را در یک نگاه ببینید.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon teal"><svg class="icon"><use href="#i-car"/></svg></span>
+          <h3>مدیریت چند خودرو</h3>
+          <p>برای هر خودرو نام، برند، مدل، سال ساخت، تیپ، پلاک، کیلومتر، حجم موتور، نوع سوخت و تصویر ثبت کنید. ویرایش و حذف امن.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon amber"><svg class="icon"><use href="#i-oil"/></svg></span>
+          <h3>ثبت کامل تعویض روغن</h3>
+          <p>برند و مدل روغن، گرانروی، استاندارد، مقدار مصرفی، فیلتر روغن، هزینه‌ها، تعمیرگاه، توضیحات و تصویر فاکتور.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon navy"><svg class="icon"><use href="#i-bell"/></svg></span>
+          <h3>یادآور کیلومتری و تاریخی</h3>
+          <p>فاصله سرویس را خودتان تعیین کنید؛ CarCare موعد بعدی را خودکار حساب می‌کند و قبل از موعد، هنگام موعد و بعد از عبور هشدار می‌دهد.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon blue"><svg class="icon"><use href="#i-wrench"/></svg></span>
+          <h3>۱۵ نوع سرویس + دلخواه</h3>
+          <p>فیلتر هوا، کابین و بنزین، لنت و دیسک ترمز، روغن گیربکس، ضدیخ، شمع، تسمه تایم، باتری، کولر، لاستیک، جلوبندی و هر سرویس دیگر.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon teal"><svg class="icon"><use href="#i-history"/></svg></span>
+          <h3>تاریخچه کامل سرویس‌ها</h3>
+          <p>همه سوابق روغن و سرویس‌ها در یک لیست؛ فیلتر بر اساس خودرو و نوع سرویس، مرتب‌سازی بر اساس تاریخ، هزینه یا کیلومتر، جزئیات و ویرایش.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon amber"><svg class="icon"><use href="#i-chart"/></svg></span>
+          <h3>مدیریت هزینه‌ها با نمودار</h3>
+          <p>هزینه ماهانه، سالانه و کل، تفکیک روغن و فیلتر، اجرت و سایر سرویس‌ها، نمودار ۶ ماه اخیر و گزارش جداگانه برای هر خودرو.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon navy"><svg class="icon"><use href="#i-calendar"/></svg></span>
+          <h3>تقویم شمسی و واحدهای قابل تنظیم</h3>
+          <p>تاریخ‌ها با تقویم شمسی ثبت می‌شوند. واحد پول (تومان یا ریال) و واحد مسافت (کیلومتر یا مایل) را از تنظیمات تغییر دهید.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon blue"><svg class="icon"><use href="#i-cloud"/></svg></span>
+          <h3>پشتیبان‌گیری و بازیابی</h3>
+          <p>از خودروها، سوابق، یادآورها، تنظیمات و تصاویر یک فایل JSON کامل بگیرید و هر زمان آن را بازیابی کنید. داده‌ها فقط روی گوشی شما هستند.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP PREVIEWS -->
+  <section class="section section-soft" id="preview">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">محیط اپلیکیشن</span>
+        <h2>نگاهی به صفحات اصلی CarCare</h2>
+        <p>رابط کاربری با الهام از Material Design 3، ترکیب رنگ سرمه‌ای، آبی و سفید، فونت وزیرمتن و چیدمان کاملاً راست‌چین طراحی شده است.</p>
+      </div>
+      <div class="previews-grid">
+        <figure class="preview-card reveal">
+          <div class="mini-phone"><img src="assets/previews/preview-dashboard.png" width="780" height="1688" alt="پیش‌نمایش صفحه داشبورد: کارت خودرو، وضعیت روغن، هشدارها و هزینه‌ها" loading="lazy"></div>
+          <figcaption><strong>داشبورد</strong><span>خلاصه وضعیت خودرو، روغن، سرویس بعدی و هزینه ماه</span></figcaption>
+        </figure>
+        <figure class="preview-card reveal">
+          <div class="mini-phone"><img src="assets/previews/preview-oil.png" width="780" height="1688" alt="پیش‌نمایش فرم تعویض روغن موتور و محاسبه خودکار سرویس بعدی" loading="lazy"></div>
+          <figcaption><strong>ثبت تعویض روغن</strong><span>فرم کامل روغن، فیلتر و محاسبه خودکار سرویس بعدی</span></figcaption>
+        </figure>
+        <figure class="preview-card reveal">
+          <div class="mini-phone"><img src="assets/previews/preview-reminders.png" width="780" height="1688" alt="پیش‌نمایش صفحه یادآورها: یادآورهای خودکار سرویس و یادآورهای شخصی بیمه و معاینه فنی" loading="lazy"></div>
+          <figcaption><strong>یادآورها و اعلان‌ها</strong><span>یادآورهای خودکار سرویس و یادآورهای شخصی</span></figcaption>
+        </figure>
+        <figure class="preview-card reveal">
+          <div class="mini-phone"><img src="assets/previews/preview-expenses.png" width="780" height="1688" alt="پیش‌نمایش صفحه هزینه‌ها: مبالغ ماهانه و سالانه، ترکیب هزینه‌ها و نمودار ۶ ماه اخیر" loading="lazy"></div>
+          <figcaption><strong>مدیریت هزینه‌ها</strong><span>گزارش ماهانه، سالانه، نمودار و تفکیک هزینه هر خودرو</span></figcaption>
+        </figure>
+      </div>
+      <p class="preview-note">این تصاویر، پیش‌نمایش طراحی بر اساس صفحات واقعی اپلیکیشن هستند و از داده‌های نمونه برای نمایش استفاده می‌کنند. اپلیکیشن هنگام استفاده، اطلاعات ساختگی نمایش نمی‌دهد.</p>
+    </div>
+  </section>
+
+  <!-- OIL MANAGEMENT -->
+  <section class="section" id="oil">
+    <div class="container split">
+      <div class="split-copy">
+        <span class="kicker">مدیریت تعویض روغن</span>
+        <h2>موعد تعویض روغن بعدی، همیشه جلوی چشم شماست</h2>
+        <p>فرم کامل تعویض روغن را یک بار پر کنید؛ CarCare کیلومتر و تاریخ سرویس بعدی را خودکار محاسبه می‌کند و از آن به بعد وضعیت روغن موتور را در داشبورد، تاریخچه و اعلان‌ها نشان می‌دهد.</p>
+        <ol class="steps-list">
+          <li><span class="num">۱</span><div><strong>اطلاعات تعویض را ثبت کنید</strong><p>خودرو، تاریخ شمسی، کیلومتر، برند و مدل روغن، گرانروی مانند 5W-30، استاندارد، مقدار لیتر، فیلتر روغن، هزینه‌ها، تعمیرگاه و تصویر فاکتور.</p></div></li>
+          <li><span class="num">۲</span><div><strong>فاصله سرویس را خودتان تعیین کنید</strong><p>فاصله کیلومتری (مثلاً ۵٬۰۰۰ کیلومتر) و فاصله زمانی (مثلاً ۶ ماه). این مقادیر فقط پیشنهاد قابل ویرایش‌اند و توصیه قطعی نیستند؛ مقدار درست را از دفترچه خودروی خود بردارید.</p></div></li>
+          <li><span class="num">۳</span><div><strong>سرویس بعدی خودکار محاسبه می‌شود</strong><p>اگر روغن در کیلومتر ۸۰٬۰۰۰ تعویض شده و فاصله ۵٬۰۰۰ کیلومتر باشد، موعد بعدی ۸۵٬۰۰۰ کیلومتر خواهد بود؛ تاریخ موعد نیز بر اساس فاصله ماه‌ها محاسبه می‌شود.</p></div></li>
+          <li><span class="num">۴</span><div><strong>هشدار قبل، هنگام و بعد از موعد</strong><p>یادآوری قبل از موعد (مثلاً ۵۰۰ کیلومتر یا ۱۴ روز قبل)، اعلان هنگام رسیدن به موعد و هشدار عبور از موعد، همه به‌صورت خودکار.</p></div></li>
+        </ol>
+        <div class="inline-cta">
+          <a class="btn btn-primary" href="downloads/CarCare-v1.0.0.apk" download><svg class="icon"><use href="#i-download"/></svg> دریافت اپلیکیشن</a>
+          <a class="text-link" href="#reminders">سیستم یادآوری سرویس <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="split-visual">
+        <div class="glow-back" aria-hidden="true"></div>
+        <figure class="phone phone-side">
+          <span class="phone-notch" aria-hidden="true"></span>
+          <img src="assets/previews/preview-oil.png" width="780" height="1688" alt="فرم واقعی تعویض روغن CarCare با محاسبه خودکار کیلومتر و تاریخ سرویس بعدی" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- REMINDERS -->
+  <section class="section section-soft" id="reminders">
+    <div class="container split split-reverse">
+      <div class="split-copy">
+        <span class="kicker">سیستم یادآوری سرویس</span>
+        <h2>هیچ موعدی از دست نمی‌رود؛ نه با کیلومتر، نه با تقویم</h2>
+        <p>برای سرویس بعدی دو معیار جداگانه دارید: کیلومتر و تاریخ. هر کدام به موعد برسد یا از آن عبور کند، CarCare آن را در داشبورد، صفحه یادآورها و اعلان‌های اندروید نشان می‌دهد.</p>
+        <div class="reminder-types">
+          <span class="type-chip"><svg class="icon"><use href="#i-oil"/></svg> تعویض روغن</span>
+          <span class="type-chip"><svg class="icon"><use href="#i-wrench"/></svg> سرویس دوره‌ای</span>
+          <span class="type-chip"><svg class="icon"><use href="#i-shield"/></svg> بیمه</span>
+          <span class="type-chip"><svg class="icon"><use href="#i-check"/></svg> معاینه فنی</span>
+          <span class="type-chip"><svg class="icon"><use href="#i-spark"/></svg> تعویض قطعات</span>
+        </div>
+        <div class="status-cards">
+          <div class="status-card amber"><span class="sc-dot"></span><div><strong>نزدیک به موعد</strong><p>کیلومتر یا تاریخ به محدوده یادآوری وارد شده است.</p></div></div>
+          <div class="status-card red"><span class="sc-dot"></span><div><strong>رسیده به موعد</strong><p>امروز زمان سرویس است یا کیلومتر به موعد رسیده است.</p></div></div>
+          <div class="status-card crimson"><span class="sc-dot"></span><div><strong>عبور از موعد</strong><p>از کیلومتر یا تاریخ موعد گذشته است؛ هرچه زودتر اقدام کنید.</p></div></div>
+        </div>
+        <ul class="check-list">
+          <li><svg class="icon"><use href="#i-check"/></svg> اعلان اندروید با کانال اختصاصی و امکان خاموش/روشن کردن از تنظیمات</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> بررسی روزانه حدود ساعت ۹ صبح و زمان‌بندی مجدد پس از ری‌استارت گوشی</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> امکان تعیین یادآور شخصی برای بیمه، معاینه فنی، تعویض قطعه یا هر مورد دلخواه</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> یادآورهای خودکار از آخرین تعویض روغن و سرویس‌های دارای موعد ساخته می‌شوند</li>
+        </ul>
+        <p class="fine-print">اعلان‌ها طبق محدودیت‌های اندروید کار می‌کنند: برای دریافت اعلان باید اجازه اعلان فعال باشد و اندروید ممکن است زمان بررسی را برای صرفه‌جویی در باتری کمی جابه‌جا کند. در صورت بستن اپلیکیشن توسط کاربر یا محدودیت شدید باتری سازنده، زمان‌بندی ممکن است تا اولین اجرای بعدی به تأخیر بیفتد.</p>
+      </div>
+      <div class="split-visual">
+        <div class="glow-back teal" aria-hidden="true"></div>
+        <figure class="phone phone-side">
+          <span class="phone-notch" aria-hidden="true"></span>
+          <img src="assets/previews/preview-reminders.png" width="780" height="1688" alt="صفحه واقعی یادآورها در CarCare: یادآورهای خودکار روغن و سرویس‌ها و یادآورهای شخصی بیمه و معاینه فنی" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">دریافت CarCare</span>
+        <h2>دانلود نسخه واقعی اپلیکیشن و سورس کامل</h2>
+        <p>فایل‌های زیر خروجی واقعی و قابل بررسی پروژه هستند. APK با کلید اختصاصی امضا شده و سورس کامل برای باز کردن در Android Studio آماده است.</p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card featured reveal">
+          <div class="dc-head">
+            <span class="dc-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <span class="dc-badge">نسخه پایدار ۱٫۰٫۰</span>
+          </div>
+          <h3>دانلود مستقیم APK اندروید</h3>
+          <p>اپلیکیشن کامل CarCare برای نصب روی گوشی‌های اندروید ۸ به بالا. امضاشده با APK Signature Scheme v2 و v3.</p>
+          <dl class="dc-meta">
+            <div><dt>نام فایل</dt><dd>CarCare-v1.0.0.apk</dd></div>
+            <div><dt>حجم فایل</dt><dd data-meta="apkSize">حدود ۵ مگابایت</dd></div>
+            <div><dt>نسخه / Build</dt><dd>۱٫۰٫۰ / ۱</dd></div>
+            <div><dt>بسته برنامه</dt><dd><code>ir.carcare.app</code></dd></div>
+            <div><dt>حداقل اندروید</dt><dd>۸٫۰ (API 26) و بالاتر</dd></div>
+            <div><dt>هدف</dt><dd>Android 14 (API 34)</dd></div>
+          </dl>
+          <div class="hash-box"><span>SHA-256 فایل APK</span><code data-meta="apkSha" dir="ltr">پس از دانلود قابل بررسی است</code></div>
+          <a class="btn btn-primary btn-lg btn-block" href="downloads/CarCare-v1.0.0.apk" download>
+            <svg class="icon"><use href="#i-download"/></svg> دانلود APK اندروید
+          </a>
+          <a class="link-center" href="#install">راهنمای نصب APK در پایین صفحه</a>
+        </article>
+        <article class="download-card reveal">
+          <div class="dc-head">
+            <span class="dc-icon teal"><svg class="icon"><use href="#i-code"/></svg></span>
+            <span class="dc-badge soft">سورس کامل</span>
+          </div>
+          <h3>دانلود ZIP سورس کامل پروژه</h3>
+          <p>پروژه Android Studio همراه با کد جاوا، منابع، فونت وزیرمتن، تست‌ها، README، صفحه Landing و فایل‌های Gradle wrapper.</p>
+          <ul class="dc-list">
+            <li><svg class="icon"><use href="#i-check"/></svg> پروژه کامل <code>carcare-android</code> (Java + Material 3 + SQLite)</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> تست‌های واحد تقویم شمسی و تست سرتاسری Robolectric</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> صفحه Landing واکنش‌گرا و README فارسی</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> بدون فایل Build، کلید امضا یا رمز</li>
+          </ul>
+          <dl class="dc-meta">
+            <div><dt>نام فایل</dt><dd>CarCare-v1.0.0-source.zip</dd></div>
+            <div><dt>حجم فایل</dt><dd data-meta="zipSize">—</dd></div>
+            <div><dt>نسخه سورس</dt><dd>۱٫۰٫۰</dd></div>
+          </dl>
+          <div class="hash-box"><span>SHA-256 فایل ZIP</span><code data-meta="zipSha" dir="ltr">پس از دانلود قابل بررسی است</code></div>
+          <a class="btn btn-dark btn-lg btn-block" href="downloads/CarCare-v1.0.0-source.zip" download>
+            <svg class="icon"><use href="#i-download"/></svg> دانلود سورس کامل ZIP
+          </a>
+        </article>
+      </div>
+      <div class="version-table reveal">
+        <h3>اطلاعات نسخه برنامه</h3>
+        <div class="vt-grid">
+          <div><span>نام برنامه</span><strong>CarCare | مراقب ماشین</strong></div>
+          <div><span>نسخه اپلیکیشن</span><strong>۱٫۰٫۰ (Version Code 1)</strong></div>
+          <div><span>تاریخ انتشار</span><strong>۱۰ دی ۱۴۰۵ / ۳۱ دسامبر ۲۰۲۶</strong></div>
+          <div><span>پلتفرم</span><strong>Android — زبان اصلی فارسی (RTL)</strong></div>
+          <div><span>تقویم و واحدها</span><strong>شمسی • تومان/ریال • کیلومتر/مایل</strong></div>
+          <div><span>مجوزهای اندروید</span><strong>اعلان، دریافت بوت، ویبره</strong></div>
+          <div><span>اینترنت</span><strong>برای امکانات اصلی لازم نیست</strong></div>
+          <div><span>ذخیره‌سازی</span><strong>SQLite محلی + فایل‌های خصوصی برنامه</strong></div>
+        </div>
+      </div>
+      <p class="verify-note"><svg class="icon"><use href="#i-shield"/></svg> فایل APK با <code>apksigner</code> بررسی شده است (Verifies؛ امضای v2 و v3 معتبر). این پروژه در محیط بدون شبیه‌ساز/گوشی فیزیکی با تست‌های JVM و Robolectric آزمایش شده است؛ نصب و استفاده نهایی روی گوشی اندروید باید توسط شما انجام شود.</p>
+    </div>
+  </section>
+
+  <!-- INSTALL GUIDE -->
+  <section class="section section-soft" id="install">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">راهنمای نصب APK</span>
+        <h2>در چند دقیقه روی گوشی خود نصب کنید</h2>
+        <p>فایل APK خارج از Google Play توزیع می‌شود؛ به همین دلیل اندروید قبل از نصب از شما اجازه می‌خواهد.</p>
+      </div>
+      <div class="install-steps">
+        <article class="install-step reveal"><span class="step-num">۱</span><h3>فایل APK را دانلود کنید</h3><p>روی دکمه «دانلود مستقیم APK» بزنید و فایل <code>CarCare-v1.0.0.apk</code> را در پوشه Download گوشی ذخیره کنید.</p></article>
+        <article class="install-step reveal"><span class="step-num">۲</span><h3>اجازه نصب از منبع ناشناس</h3><p>فایل APK را باز کنید. اگر اندروید اجازه نداد، از پیام نمایش‌داده‌شده وارد تنظیمات مجوز شوید و برای برنامه فایل‌منیجر یا مرورگر خود گزینه «نصب برنامه‌های ناشناس» را روشن کنید.</p></article>
+        <article class="install-step reveal"><span class="step-num">۳</span><h3>نصب و باز کردن CarCare</h3><p>روی «نصب» بزنید. اگر Play Protect هشدار داد، چون APK با کلید شخصی امضا شده است، «Install anyway» یا «نصب بیشتر» را انتخاب کنید. سپس برنامه را باز کنید.</p></article>
+        <article class="install-step reveal"><span class="step-num">۴</span><h3>اجازه اعلان را بدهید</h3><p>در اولین اجرا اجازه اعلان خواسته می‌شود. برای دریافت یادآورهای سرویس، اجازه دهید. می‌توانید بعداً از تنظیمات برنامه آن را تغییر دهید.</p></article>
+        <article class="install-step reveal"><span class="step-num">۵</span><h3>خودرو را ثبت کنید</h3><p>نام و مشخصات خودرو، کیلومتر فعلی و در صورت تمایل تصویر آن را وارد کنید. سپس اولین تعویض روغن را ثبت کنید تا سرویس بعدی محاسبه شود.</p></article>
+        <article class="install-step reveal"><span class="step-num">۶</span><h3>پشتیبان بگیرید</h3><p>از بخش تنظیمات ← پشتیبان‌گیری، یک فایل JSON تهیه کنید و در جای امن نگه دارید. با تغییر گوشی، همان فایل را بازیابی کنید.</p></article>
+      </div>
+      <div class="install-notes">
+        <div class="note-card"><h4>نصب با ADB (اختیاری)</h4><p>اگر Android SDK و USB Debugging فعال است، پس از اتصال گوشی اجرا کنید:</p><pre dir="ltr"><code>adb install CarCare-v1.0.0.apk</code></pre></div>
+        <div class="note-card"><h4>ساخت مجدد از سورس</h4><p>پس از استخراج ZIP، پوشه <code>carcare-android</code> را در Android Studio باز کنید یا با JDK 17 و Android SDK 34 اجرا کنید:</p><pre dir="ltr"><code>./gradlew :app:assembleDebug</code></pre><p>برای نسخه Release، خروجی بدون امضا ساخته می‌شود و باید با کلید خودتان امضا شود؛ جزئیات در README آمده است.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <div class="section-head">
+        <span class="kicker">پرسش‌های متداول</span>
+        <h2>سؤال‌های رایج درباره CarCare</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>آیا برای استفاده از برنامه به اینترنت نیاز است؟<span class="plus">+</span></summary><p>نه. همه امکانات اصلی شامل ثبت خودرو، روغن، سرویس‌ها، تاریخچه، هزینه‌ها، یادآورها، اعلان‌ها و پشتیبان‌گیری به‌صورت محلی و آفلاین کار می‌کنند. برنامه حتی مجوز اینترنت هم درخواست نمی‌کند.</p></details>
+        <details><summary>اطلاعات من کجا ذخیره می‌شود؟<span class="plus">+</span></summary><p>در دیتابیس SQLite و پوشه خصوصی برنامه روی همان گوشی. هیچ سروری در کار نیست. با خروجی پشتیبان (JSON) می‌توانید نسخه‌ای امن بسازید و در صورت نیاز بازیابی کنید؛ این فایل شامل تصاویر و تنظیمات هم هست.</p></details>
+        <details><summary>آیا اعداد پیشنهادی سرویس توصیه قطعی هستند؟<span class="plus">+</span></summary><p>نه. فاصله‌هایی مثل ۵٬۰۰۰ کیلومتر یا ۶ ماه فقط مقادیر پیش‌فرض قابل ویرایش‌اند. مقدار درست به خودرو، روغن و شرایط استفاده بستگی دارد و باید از دفترچه راهنمای خودروی خود گرفته شود.</p></details>
+        <details><summary>اعلان‌ها چگونه کار می‌کنند؟<span class="plus">+</span></summary><p>برنامه یک زمان‌بندی روزانه (حدود ساعت ۹ صبح) با AlarmManager تنظیم می‌کند و پس از هر بار روشن شدن گوشی یا اجرای برنامه آن را تازه می‌کند. وقتی کیلومتر یا تاریخ به محدوده یادآوری برسد، هنگام موعد یا بعد از عبور از آن، اعلان اندروید نمایش داده می‌شود. برای دریافت اعلان باید اجازه اعلان فعال باشد و محدودیت‌های باتری سازنده گوشی ممکن است زمان بررسی را کمی جابه‌جا کند.</p></details>
+        <details><summary>آیا می‌توانم چند خودرو داشته باشم؟<span class="plus">+</span></summary><p>بله. می‌توانید چند خودرو ثبت کنید، در داشبورد بین آن‌ها جابه‌جا شوید، برای هر خودرو سوابق و یادآور جداگانه داشته باشید و گزارش هزینه هر خودرو را ببینید.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>آماده‌اید سرویس‌های خودروی خود را منظم کنید؟</h2>
+        <p>CarCare را نصب کنید یا سورس کامل آن را دانلود و بررسی کنید.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-light btn-lg" href="downloads/CarCare-v1.0.0.apk" download><svg class="icon"><use href="#i-download"/></svg> دانلود APK</a>
+        <a class="btn btn-outline-light btn-lg" href="downloads/CarCare-v1.0.0-source.zip" download><svg class="icon"><use href="#i-code"/></svg> دانلود سورس</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="CarCare">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 108 108"><use href="#i-car"/></svg></span>
+        <span class="brand-text"><strong>CarCare</strong><small>مراقب ماشین</small></span>
+      </a>
+      <p>دستیار آفلاین سرویس و نگهداری خودرو؛ ساخته‌شده با Android Native، Material 3 و SQLite.</p>
+    </div>
+    <div class="footer-links">
+      <h4>بخش‌ها</h4>
+      <a href="#features">امکانات</a><a href="#preview">محیط برنامه</a><a href="#oil">تعویض روغن</a><a href="#reminders">یادآوری سرویس</a>
+    </div>
+    <div class="footer-links">
+      <h4>دریافت</h4>
+      <a href="downloads/CarCare-v1.0.0.apk" download>دانلود APK (<span data-meta="apkSize">حدود ۵ مگابایت</span>)</a>
+      <a href="downloads/CarCare-v1.0.0-source.zip" download>دانلود سورس ZIP (<span data-meta="zipSize">—</span>)</a>
+      <a href="#install">راهنمای نصب</a>
+      <a href="#faq">پرسش‌های متداول</a>
+    </div>
+    <div class="footer-links">
+      <h4>نسخه</h4>
+      <span>نسخه اپلیکیشن: ۱٫۰٫۰</span>
+      <span>Build: 1</span>
+      <span>Android 8.0+ (API 26–34)</span>
+      <span>بسته: <code dir="ltr">ir.carcare.app</code></span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© ۱۴۰۵ / ۲۰۲۶ — CarCare | مراقب ماشین</span>
+    <span>رابط فارسی و راست‌چین • بدون ردیابی • بدون اینترنت</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
